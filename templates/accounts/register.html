@@ -35,35 +35,27 @@ Create Account | Smart Prep
                  PROFILE PHOTO
             ============================ -->
             <div class="profile-upload">
-
     <label for="profile_photo">
-
         <img
             src="{% if profile_photo_preview %}{{ profile_photo_preview }}{% else %}{% static 'accounts/images/default-profile.png' %}{% endif %}"
             id="preview-image"
             alt="Profile Photo">
 
         <span>Upload Profile Photo</span>
-
     </label>
-
     <input
         type="file"
         id="profile_photo"
         name="profile_photo"
         accept="image/*"
         hidden>
-
     <p id="upload-message"></p>
-
     <small id="profile-photo-error" class="error-message">
         {% if profile_photo_error %}
             {{ profile_photo_error }}
         {% endif %}
     </small>
-
 </div>
-
 
             <!-- ===========================
                  FIRST & LAST NAME
@@ -81,7 +73,6 @@ Create Account | Smart Prep
                     required>
                     <small id="first-name-error" class="error-message"></small>
                 </div>
-
                 <div class="form-group">
                     <label>Last Name</label>
                     <input
@@ -96,11 +87,9 @@ Create Account | Smart Prep
                 </div>
             </div>
 
-
             <!-- ===========================
                  EMAIL & MOBILE
             ============================ -->
-
             <div class="row">
                 <div class="form-group">
                     <label>Email Address</label>
@@ -132,20 +121,13 @@ Create Account | Smart Prep
                 </div>
             </div>
 
-
             <!-- ===========================
                  PASSWORD
             ============================ -->
-
-
 <div class="row">
-
 <!-- Password -->
-
 <div class="form-group password-box">
-
     <label>Password</label>
-
     <input
         type="password"
         id="password"
@@ -155,28 +137,17 @@ Create Account | Smart Prep
         autocomplete="off"
         value="{{ form_data.password|default:'' }}"
         required>
-
     <i class="fa-solid fa-eye"
        id="togglePassword"></i>
-
     <div class="strength-container">
-
         <div id="strength-bar"></div>
-
     </div>
-
     <small id="strength-text"></small>
-
 </div>
 
-
-
 <!-- Confirm Password -->
-
 <div class="form-group password-box">
-
     <label>Confirm Password</label>
-
     <input
         type="password"
         id="confirmPassword"
@@ -186,52 +157,33 @@ Create Account | Smart Prep
         autocomplete="off"
         value="{{ form_data.confirm_password|default:'' }}"
         required>
-
     <i class="fa-solid fa-eye"
        id="toggleConfirmPassword"></i>
-
     <small id="confirm-error"
            class="error-message">{% if confirm_password_error %}{{ confirm_password_error }}{% endif %}</small>
-
 </div>
 </div>
-
 
             <!-- ===========================
                  SECURITY QUESTION
             ============================ -->
-
             <div class="form-group">
-
                 <label>Security Question</label>
-
                 <select name="security_question" required>
-
                     <option value="" {% if not form_data.security_question %}selected{% endif %}>Select Security Question</option>
-
                     <option {% if form_data.security_question == "What is your mother's name?" %}selected{% endif %}>What is your mother's name?</option>
-
                     <option {% if form_data.security_question == "What was your first school?" %}selected{% endif %}>What was your first school?</option>
-
                     <option {% if form_data.security_question == "Who is your favourite teacher?" %}selected{% endif %}>Who is your favourite teacher?</option>
-
                     <option {% if form_data.security_question == "What is your favourite book?" %}selected{% endif %}>What is your favourite book?</option>
-
                     <option {% if form_data.security_question == "What was your childhood nickname?" %}selected{% endif %}>What was your childhood nickname?</option>
-
                 </select>
-
             </div>
-
 
             <!-- ===========================
                  SECURITY ANSWER
             ============================ -->
-
             <div class="form-group">
-
     <label>Security Answer</label>
-
     <input
     type="text"
     id="security_answer"
@@ -240,108 +192,65 @@ Create Account | Smart Prep
     autocomplete="off"
     value="{{ form_data.security_answer|default:'' }}"
     required>
-
     <small id="security-answer-error"
            class="error-message"></small>
-
 </div>
-
 
             <!-- ===========================
                  TERMS
             ============================ -->
-
             <div class="terms">
-
                 <input
                     type="checkbox"
                     id="terms"
                     required>
-
                 <label for="terms">
-
                     I agree to the
                     <a href="#">Terms & Conditions</a>
-
                 </label>
-
             </div>
-
 
             <!-- ===========================
                  BUTTON
             ============================ -->
-
             <button class="register-btn">
-
                 Create Account
-
             </button>
-
 
             <!-- ===========================
                  LOGIN
             ============================ -->
-
             <div class="login-link">
-
                 Already have an account?
-
                 <a href="{% url 'login' %}">
-
                     Sign In
-
                 </a>
-
             </div>
-
 
             <!-- ===========================
                  DIVIDER
             ============================ -->
-
             <div class="divider">
-
                 <span>OR</span>
-
             </div>
-
 
             <!-- ===========================
                  SOCIAL LOGIN
             ============================ -->
-
             <div class="social-login">
-
                 <a href="{% provider_login_url 'google' %}" class="google-btn">
-
                     <i class="fa-brands fa-google"></i>
-
                     Continue with Google
-
                 </a>
-
                 <a href="{% provider_login_url 'github' %}" class="github-btn">
-
                     <i class="fa-brands fa-github"></i>
-
                     Continue with GitHub
-
                 </a>
-
             </div>
-
         </form>
-
     </div>
-
 </div>
-
-
 {% endblock %}
-
 {% block js %}
-
 <script src="{% static 'accounts/js/register.js' %}"></script>
-
 {% endblock %}
